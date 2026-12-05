@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: black;
+  --foreground: #1A1A1A;
+}
+
+
+@theme inline {
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), sans-serif;
+
+  --color-cream: #FAF8F5;
+  --color-cream-dark: #F1ECE4;
+  --color-charcoal: #1A1A1A;
+  --color-muted: #6B665F;
+  --color-gold: #B89768;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+
+@keyframes scrollIndicator {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(20px);
+  }
+}
+
+.animate-scroll-indicator {
+  animation: scrollIndicator 2s ease-in-out infinite;
+}
+
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  #royal-maison-print-slip {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 24px !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 99999 !important;
+  }
+
+  #royal-maison-print-slip * {
+    color: #000000 !important;
+    border-color: #d4d4d4 !important;
+    background: transparent !important;
+  }
+}
