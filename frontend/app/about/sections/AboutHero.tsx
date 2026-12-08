@@ -55,7 +55,7 @@ export default function AboutHero() {
 
             <div className="mt-7">
               <Link
-                href="#craft-standards"
+                href="/our-craft"
                 className="inline-flex items-center gap-2 border border-[#B89768]/70 bg-[#0D0C0B]/50 px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#FAF8F5] hover:bg-[#B89768] hover:text-[#0D0C0B] transition-colors"
               >
                 <span>Explore Our Craft</span>

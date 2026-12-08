@@ -5,6 +5,8 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { StorefrontProvider } from "./context/StorefrontContext";
 import BagDrawer from "./components/BagDrawer";
+import QueryProvider from "./components/QueryProvider";
+import WhatsAppFloat from "./components/WhatsappFloat";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -22,6 +24,10 @@ export const metadata: Metadata = {
     default: "ROYAL MAISON | Haute Parfumerie & Artisanal Ouds",
     template: "%s | ROYAL MAISON",
   },
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
   description: "Discover Royal Maison — an international luxury niche perfume house crafting small-batch Extraits de Parfum, aged Cambodian & Indian ouds, pure attars, and rare oriental fragrances.",
   keywords: [
     "Royal Maison",
@@ -38,13 +44,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#FAF8F5] text-[#1A1A1A] font-sans">
-        <StorefrontProvider>
-          <Navbar />
-          {children}
-          <BagDrawer />
-          <Footer />
-        </StorefrontProvider>
+        <QueryProvider>
+          <StorefrontProvider>
+            <Navbar />
+            {children}
+            <BagDrawer />
+            <WhatsAppFloat />
+            <Footer />
+          </StorefrontProvider>
+        </QueryProvider>
       </body>
-    </html>
+    </html >
   );
 }

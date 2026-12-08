@@ -6,7 +6,7 @@ export const content = [
         title: "Liquid Gold. Timeless Spirit.",
         subTitle: "Pure Cambodian and Indian agarwood distilled with smoked amber, rose, and warm cedarwood. A scent of royalty that lingers.",
         btnText: "EXPLORE ROYAL OUD",
-        ctaHref: "/collections/royal-oud",
+        ctaHref: "/fragrances/oud-collection",
     },
     {
         id: 2,
@@ -14,8 +14,8 @@ export const content = [
         eyeBrowTitle: "— ORIENTAL & AMBER EDIT",
         title: "Quiet Mystery. Rich Warmth.",
         subTitle: "Rich saffron, dark leather, and vanilla absolute blended into a velvety, mysterious oriental masterpiece for the evening.",
-        btnText: "DISCOVER AMBER COLLECTION",
-        ctaHref: "/collections/oriental-amber",
+        btnText: "VIEW PRIVATE RESERVE",
+        ctaHref: "/fragrances/private-reserve",
     },
     {
         id: 3,
@@ -23,8 +23,8 @@ export const content = [
         eyeBrowTitle: "— THE PERFUMER'S PRIVATE RESERVE",
         title: "Crafted in Shadows.",
         subTitle: "Limited edition small-batch Extraits de Parfum, hand-bottled and matured in French oak for unparalleled depth and projection.",
-        btnText: "VIEW PRIVATE RESERVE",
-        ctaHref: "/collections/private-reserve",
+        btnText: "DISCOVER NOIRE COLLECTION",
+        ctaHref: "/fragrances/noire-collection",
     },
     {
         id: 4,
@@ -32,8 +32,8 @@ export const content = [
         eyeBrowTitle: "— TRADITIONAL ESSENTIAL ATTARS",
         title: "Pure Essence. Zero Alcohol.",
         subTitle: "Concentrated perfume oils extracted through ancient steam-distillation. Sandalwood, white musk, and blooming Taif rose.",
-        btnText: "EXPLORE PURE ATTARS",
-        ctaHref: "/collections/pure-attars",
+        btnText: "EXPLORE PURE SIGNATURE ATTARS",
+        ctaHref: "/fragrances/signature",
     },
 ];
 

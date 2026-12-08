@@ -17,8 +17,12 @@ const dmsans = DM_Sans({
 
 export const metadata: Metadata = {
   title: "Royal Maison | Admin Portal ",
-  description: "Royal maison atelier admin workspace"
-}
+  description: "Royal maison atelier admin workspace",
+  icons: {
+    icon: "/images/logo.webp",
+    apple: "/images/logo.webp",
+  },
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
