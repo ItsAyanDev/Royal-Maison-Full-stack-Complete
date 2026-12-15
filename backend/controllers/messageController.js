@@ -14,26 +14,39 @@ const transporter = nodemailer.createTransport({
 export const createMessage = async (req, resp) => {
     try {
 
-        const { name, email, phone, subject, message } = req.body
+        const { subject, message } = req.body
+        const { _id: customerId, name, email } = req.user || {}
+        const phone = String(req.body.phone || req.user?.phone || "").trim()
 
-        if (!name || !email || !phone || !subject || !message) {
+        if (!customerId || !name || !email) {
+            return resp.status(401).json({ success: false, message: "Please sign in to send an inquiry." })
+        }
+
+        if (!String(subject || "").trim() || !String(message || "").trim()) {
             return resp.status(400).json({
                 success: false,
-                message: "all fields are requried!"
+                message: "Inquiry subject and message are required."
             })
         }
 
         const savedMessage = await Message.create({
-            name, email, phone, subject, message
+            customerId, name, email, phone, subject: String(subject).trim(),
+            message: String(message).trim()
         })
 
-        await transporter.sendMail({
-            from: `"Royal-Maison Concierge" <${process.env.EMAIL_USER}> `,
-            to: process.env.EMAIL_USER || 'itscall.ayan@gmail.com',
-            replyTo: email,
-            subject: `[Royal Maison] ${subject} - ${name} `,
-            text: `Name: ${name}\nEmail: ${email} Phone: ${phone}\nSubject: ${subject}\n\nMessage:\n${message}`,
-        })
+        // The inquiry is persisted before notification. A mail provider outage
+        // should not turn a successfully saved authenticated inquiry into a 500.
+        try {
+            await transporter.sendMail({
+                from: `"Royal-Maison Concierge" <${process.env.EMAIL_USER}> `,
+                to: process.env.EMAIL_USER || 'itscall.ayan@gmail.com',
+                replyTo: email,
+                subject: `[Royal Maison] ${subject} - ${name} `,
+                text: `Name: ${name}\nEmail: ${email} Phone: ${phone}\nSubject: ${subject}\n\nMessage:\n${message}`,
+            })
+        } catch (mailError) {
+            console.error("Inquiry saved, but concierge notification email failed:", mailError)
+        }
 
         return resp.status(201).json({
             success: true,

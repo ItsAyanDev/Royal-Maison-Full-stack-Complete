@@ -2,6 +2,11 @@ import mongoose from "mongoose";
 
 const messageSchema = new mongoose.Schema(
     {
+        customerId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Customer",
+            required: true,
+        },
         name: {
             type: String,
             required: true,
@@ -15,7 +20,7 @@ const messageSchema = new mongoose.Schema(
         },
         phone: {
             type: String,
-            required: true,
+            default: "",
         },
         subject: {
             type: String,
